@@ -649,7 +649,7 @@
       <tr>
         <td><span class="cat-tag parejas">Bachata 1</span><br><small>19:30-20:30</small></td>
         <td><span class="cat-tag estilo">Salsa Estilo 1</span><br><small>19:30</small></td>
-        <td><span class="cat-tag parejas">Salsa 2</span><br><small>19:30-20:30</small></td>
+        <td><span class="cat-tag parejas">Bachata Inic. ✨</span><br><small>19:30-20:30</small></td>
         <td><span class="cat-tag parejas">Bachata 0</span><br><small>19:30-20:30</small></td>
       </tr>
       <tr>
@@ -660,10 +660,10 @@
         <td></td>
       </tr>
       <tr>
-        <td><span class="cat-tag parejas">Bachata 1 (N)</span><br><small>21:30-22:30</small></td>
+        <td><span class="cat-tag parejas">Bachata Inic. ✨</span><br><small>21:30-22:30</small></td>
         <td><span class="cat-tag estilo">Salsa Estilo 2</span><br><small>21:30</small></td>
         <td><span class="cat-tag parejas">Salsa 3</span><br><small>21:30-22:30</small></td>
-        <td></td>
+        <td><span class="cat-tag parejas">Salsa Inic. ✨</span><br><small>21:30-22:30</small></td>
         <td></td>
       </tr>
       <tr>
@@ -697,10 +697,11 @@
         <tr><td class="class-name">Urban Adults</td><td><span class="cat-tag urban">Danzas Urbanas</span></td><td>+17 años</td><td>Viernes</td><td>18:30-19:30</td></tr>
         <tr><td class="class-name">Bachata 0 Parejas</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Jueves</td><td>19:30-20:30</td></tr>
         <tr><td class="class-name">Salsa 0 Parejas</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Jueves</td><td>20:30-21:30</td></tr>
+        <tr><td class="class-name">Salsa Iniciación ✨ (desde el 7 ene)</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Jueves</td><td>21:30-22:30</td></tr>
         <tr><td class="class-name">Bachata 1 Parejas</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Lunes</td><td>19:30-20:30</td></tr>
         <tr><td class="class-name">Salsa 1 Parejas</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Lunes</td><td>20:30-21:30</td></tr>
-        <tr><td class="class-name">Bachata 1 Parejas</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Lunes</td><td>21:30-22:30</td></tr>
-        <tr><td class="class-name">Salsa 2 Parejas</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Miércoles</td><td>19:30-20:30</td></tr>
+        <tr><td class="class-name">Bachata Iniciación ✨ (desde el 11 ene)</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Lunes</td><td>21:30-22:30</td></tr>
+        <tr><td class="class-name">Bachata Iniciación ✨ (desde el 13 ene)</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Miércoles</td><td>19:30-20:30</td></tr>
         <tr><td class="class-name">Bachata 2 Parejas</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Miércoles</td><td>20:30-21:30</td></tr>
         <tr><td class="class-name">Salsa 3 Parejas</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Miércoles</td><td>21:30-22:30</td></tr>
         <tr><td class="class-name">Salsa Estilo Chica 1</td><td><span class="cat-tag estilo">Latinos Estilo</span></td><td>Adultas</td><td>Martes</td><td>19:30</td></tr>
@@ -817,10 +818,6 @@
         </div>
         <div class="class-row" data-hours="1" data-name="Salsa Iniciación (Jueves 21:30)" onclick="toggleClass(this)">
           <div class="info"><input type="checkbox"><div><div class="name">Salsa Iniciación ✨ NUEVO</div><div class="meta">Jueves 21:30-22:30 · desde el 7 de enero · precio especial en enero</div></div></div>
-          <span class="hours-badge">1h/sem</span>
-        </div>
-        <div class="class-row" data-hours="1" data-name="Salsa 2 Parejas" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Salsa 2 Parejas</div><div class="meta">Miércoles 19:30-20:30</div></div></div>
           <span class="hours-badge">1h/sem</span>
         </div>
         <div class="class-row" data-hours="1" data-name="Bachata 2 Parejas" onclick="toggleClass(this)">
@@ -1369,9 +1366,9 @@ tutor1Nombre: document.getElementById('tutor1-nombre') ? document.getElementById
 
   // ============ TEST DE NIVEL ============
   const nivelData = [
-    {badge:'NIVEL 0', desc:'¡Bienvenido/a desde cero!', info:'No necesitas experiencia previa. Empezarás desde los fundamentos: paso básico, postura y conexión. Clases recomendadas: Bachata 0 Parejas y Salsa 0 Parejas.'},
+    {badge:'NIVEL 0', desc:'¡Bienvenido/a desde cero!', info:'No necesitas experiencia previa. Empezarás desde los fundamentos: paso básico, postura y conexión. Clases recomendadas: Bachata 0 Parejas, Salsa 0 Parejas o los grupos nuevos de iniciación (Bachata lunes 21:30 o miércoles 19:30, Salsa jueves 21:30).'},
     {badge:'NIVEL 1', desc:'Ya tienes algo de base.', info:'Conoces el paso básico y algunas figuras elementales. Clases recomendadas: Bachata 1 Parejas y Salsa 1 Parejas.'},
-    {badge:'NIVEL 2', desc:'Buen manejo de la danza.', info:'Dominas el básico con soltura y encadenas varias figuras. Clases recomendadas: Bachata 2 Parejas y Salsa 2 Parejas.'},
+    {badge:'NIVEL 2', desc:'Buen manejo de la danza.', info:'Dominas el básico con soltura y encadenas varias figuras. Clase recomendada: Bachata 2 Parejas.'},
     {badge:'NIVEL 3', desc:'Bailarín/a con experiencia.', info:'Te mueves con confianza, controlas giros y estilos propios. Clase recomendada: Salsa 3 Parejas.'},
   ];
 document.getElementById('f-age').addEventListener('change', function(){
