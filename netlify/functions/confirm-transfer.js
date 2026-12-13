@@ -15,14 +15,8 @@
 // SEGURIDAD: BANK_HOLDER y BANK_IBAN se leen aquí en el servidor y se
 // incluyen únicamente en el email al alumno. NUNCA se devuelven al navegador.
 
-// Tabla de precios (debe estar sincronizada con create-checkout.js y el HTML)
-function calcularPrecioBase(horasSemanales) {
-  if (horasSemanales <= 0) return 0;
-  if (horasSemanales === 1) return 35;
-  if (horasSemanales === 2) return 60;
-  if (horasSemanales === 3) return 80;
-  return 80 + (horasSemanales - 3) * 20;
-}
+// Precios de la campaña de enero (misma tabla que create-checkout.js)
+const { calcularPrecioBase } = require('../lib/precios-enero');
 
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') {
@@ -40,7 +34,7 @@ exports.handler = async function (event) {
       };
     }
 
-    const precioBase = calcularPrecioBase(Number(horasSemanales));
+    const precioBase = calcularPrecioBase(Number(horasSemanales), clasesSeleccionadas);
 
     // Datos bancarios — solo viven en el servidor
     const titular = process.env.BANK_HOLDER || '[Titular no configurado]';
@@ -73,8 +67,8 @@ exports.handler = async function (event) {
                           padding:20px; margin:20px 0; line-height:1.8;">
                 <p style="margin:4px 0;"><strong>Titular:</strong> ${titular}</p>
                 <p style="margin:4px 0;"><strong>IBAN:</strong> <code style="letter-spacing:.05em;">${iban}</code></p>
-                <p style="margin:4px 0;"><strong>Importe:</strong> ${precioBase}€</p>
-                <p style="margin:4px 0;"><strong>Concepto:</strong> Inscripción Septiembre – ${nombre}</p>
+                <p style="margin:4px 0;"><strong>Importe:</strong> ${precioBase}€ (matrícula gratis)</p>
+                <p style="margin:4px 0;"><strong>Concepto:</strong> Inscripción Enero – ${nombre}</p>
               </div>
 
               <p style="font-size:13px; color:#b9b3c9;">
@@ -122,11 +116,30 @@ exports.handler = async function (event) {
             telefono:        telefono || '',
             edad:            edad || '',
             clases:          clasesSeleccionadas,
-            horas_semanales: String(horasSemanales),
-            precio_base:     String(precioBase),
-            forma_pago:      'Transferencia',
-            estado:          'Pendiente de pago',
-            fechaInscripcion: new Date().toISOString(),
+            horasSemanales:  String(horasSemanales),
+            precioBase:      String(precioBase),
+            importePagado:   'Pendiente de pago',
+            fechaPago:       new Date().toISOString(),
+            stripeSessionId: '',
+            dni:             data.dni || '',
+            fechaNacimiento: data.fechaNacimiento || '',
+            tutor1Nombre:    data.tutor1Nombre || '',
+            tutor1Telefono:  data.tutor1Telefono || '',
+            tutor1Email:     data.tutor1Email || '',
+            tutor1Relacion:  data.tutor1Relacion || '',
+            tutor1Dni:       data.tutor1Dni || '',
+            tutor2Nombre:    data.tutor2Nombre || '',
+            tutor2Telefono:  data.tutor2Telefono || '',
+            tutor2Email:     data.tutor2Email || '',
+            tutor2Relacion:  data.tutor2Relacion || '',
+            tutor2Dni:       data.tutor2Dni || '',
+            firma:           data.firma || '',
+            comoNosConocio:  data.comoNosConocio || '',
+            aceptaReglamento: data.aceptaReglamento || '',
+            aceptaRgpd:      data.aceptaRgpd || '',
+            aceptaImagen:    data.aceptaImagen || '',
+            alergias:        data.alergias || '',
+            formaPago:       'Transferencia',
           },
         }),
       });

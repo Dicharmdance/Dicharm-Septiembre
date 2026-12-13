@@ -13,7 +13,7 @@ exports.handler = async function (event) {
     const data = JSON.parse(event.body);
     const {
       nombre, email, telefono, dni, fechaNacimiento, edad, clases,
-      aceptaReglamento, aceptaRgpd, aceptaImagen, firma, comoNosConocio,
+      aceptaReglamento, aceptaRgpd, aceptaImagen, firma, comoNosConocio, alergias,
       tutor1Nombre, tutor1Tel, tutor1Email, tutor1Relacion, tutor1Dni,
       tutor2Nombre, tutor2Tel, tutor2Email, tutor2Relacion, tutor2Dni,
       fechaFirma,
@@ -42,6 +42,7 @@ exports.handler = async function (event) {
           datos: {
             nombre, email, telefono, dni, fechaNacimiento, edad, clases,
             aceptaReglamento, aceptaRgpd, aceptaImagen, firma, comoNosConocio,
+            alergias: alergias || '',
             tutor1Nombre, tutor1Tel, tutor1Email, tutor1Relacion, tutor1Dni,
             tutor2Nombre, tutor2Tel, tutor2Email, tutor2Relacion, tutor2Dni,
             fechaFirma,
@@ -150,6 +151,7 @@ exports.handler = async function (event) {
               <p><strong>Firma:</strong> ${firma}</p>
               <p><strong>Fecha firma:</strong> ${fechaFormateada}</p>
               <p><strong>Cómo nos conoció:</strong> ${comoNosConocio || 'No indicado'}</p>
+              <p><strong>Alergias / salud:</strong> ${String(alergias || 'Nada indicado').replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</p>
               ${tutor1Nombre ? `<hr><h3>Tutor principal</h3>
               <p>${tutor1Nombre} · ${tutor1Relacion} · ${tutor1Tel} · ${tutor1Email} · DNI: ${tutor1Dni}</p>` : ''}
               ${tutor2Nombre ? `<h3>Tutor secundario</h3>

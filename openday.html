@@ -22,7 +22,7 @@
     .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
     @media(max-width:600px){.form-row{grid-template-columns:1fr;}}
     label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:var(--gray);}
-    input,select{width:100%;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:#fff;font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:border-color .2s;}
+    input,select,textarea{width:100%;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:#fff;font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:border-color .2s;}
     input:focus,select:focus{border-color:var(--purple);}
     select option{background:#1a0a2e;color:#fff;}
     .section-title-sm{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:var(--magenta);margin:28px 0 16px;}
@@ -303,6 +303,13 @@
           <p class="signature-hint">Al escribir tu nombre confirmas que has leído y aceptas todo lo anterior, con la misma validez que una firma manuscrita.</p>
         </div>
 
+        <!-- ALERGIAS / SALUD -->
+        <div class="form-group">
+          <label for="od-alergias">Alergias, intolerancias o cualquier problema de salud a tener en cuenta <span style="opacity:.6;font-weight:normal;">(opcional)</span></label>
+          <textarea id="od-alergias" rows="3" maxlength="480" placeholder="Ej.: asma, alergia a…, lesión de rodilla, TDAH… Déjalo en blanco si no hay nada." style="resize:vertical;"></textarea>
+          <p class="signature-hint">Solo lo verá el equipo de la escuela, para cuidar de ti en clase.</p>
+        </div>
+
         <!-- ¿CÓMO NOS HAS CONOCIDO? -->
         <div class="form-group">
           <label>¿Cómo nos has conocido?</label>
@@ -392,6 +399,7 @@
       aceptaImagen:  document.getElementById('od-imagen').checked,
       firma:         document.getElementById('od-firma').value.trim(),
       comoNosConocio: document.getElementById('od-conocido').value,
+      alergias:      document.getElementById('od-alergias').value.trim(),
       tutor1Nombre:  document.getElementById('od-t1-nombre') ? document.getElementById('od-t1-nombre').value : '',
       tutor1Tel:     document.getElementById('od-t1-tel') ? document.getElementById('od-t1-tel').value : '',
       tutor1Email:   document.getElementById('od-t1-email') ? document.getElementById('od-t1-email').value : '',

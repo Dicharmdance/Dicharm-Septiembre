@@ -16,24 +16,11 @@
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
-// Tabla de precios (mensualidad según horas/semana)
-function calcularPrecioBase(horasSemanales) {
-  if (horasSemanales <= 0) return 0;
-  if (horasSemanales === 1) return 24.50;
-  if (horasSemanales === 2) return 47;
-  if (horasSemanales === 3) return 67;
-  // Más de 3h/semana: 67€ + 20€ por cada hora adicional
-  return 67
- + (horasSemanales - 3) * 20;
-}
+// Precios de la campaña de enero (fases por fecha, horario 21:30, etc.)
+const { calcularPrecioBase, calcularTotalConStripe } = require('../lib/precios-enero');
 
-// Fórmula correcta de Stripe: el cliente paga lo justo para que,
-// después de que Stripe descuente su comisión (1,5% + 0,25€),
-// la escuela reciba exactamente el precioBase.
-function calcularTotalConStripe(precioBase) {
-  if (precioBase <= 0) return 0;
-  return Math.ceil(((precioBase + 0.25) / (1 - 0.015)) * 100) / 100;
-}
+// Stripe admite como máximo 500 caracteres por valor de metadata
+const corto = (texto) => String(texto || '').slice(0, 490);
 
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') {
@@ -46,7 +33,7 @@ exports.handler = async function (event) {
         dni, fechaNacimiento,
         tutor1Nombre, tutor1Telefono, tutor1Email, tutor1Relacion, tutor1Dni,
         tutor2Nombre, tutor2Telefono, tutor2Email, tutor2Relacion, tutor2Dni,
-       aceptaReglamento, aceptaRgpd, aceptaImagen, firma, comoNosConocio } = data;
+       aceptaReglamento, aceptaRgpd, aceptaImagen, firma, comoNosConocio, alergias } = data;
     if (!nombre || !email || !horasSemanales) {
       return {
         statusCode: 400,
@@ -54,7 +41,7 @@ exports.handler = async function (event) {
       };
     }
 
-    const precioBase   = calcularPrecioBase(Number(horasSemanales));
+    const precioBase   = calcularPrecioBase(Number(horasSemanales), clasesSeleccionadas);
     const precioTotal  = calcularTotalConStripe(precioBase);
     const gastosGestion = +(precioTotal - precioBase).toFixed(2);
 
@@ -70,8 +57,8 @@ exports.handler = async function (event) {
           price_data: {
             currency: 'eur',
             product_data: {
-              name: 'Dicharm Dance — Reserva de plaza (Septiembre)',
-              description: `${clasesSeleccionadas} · ${horasSemanales}h/semana. Gastos de gestión Stripe: ${gastosGestion.toFixed(2)}€.`,
+              name: 'Dicharm Dance — Reserva de plaza (Enero 2027)',
+              description: `${clasesSeleccionadas} · ${horasSemanales}h/semana. Primer mes ${precioBase.toFixed(2)}€ + gastos de gestión Stripe ${gastosGestion.toFixed(2)}€. Matrícula gratis.`,
             },
             unit_amount: importeCentimos,
           },
@@ -82,7 +69,7 @@ exports.handler = async function (event) {
         nombre,
         telefono:          telefono || '',
         edad:              edad || '',
-        clases:            clasesSeleccionadas,
+        clases:            corto(clasesSeleccionadas),
         horas_semanales:   String(horasSemanales),
         precio_base:       String(precioBase),
         gastos_gestion:    String(gastosGestion),
@@ -104,6 +91,7 @@ exports.handler = async function (event) {
         acepta_imagen:     String(aceptaImagen || false),
 firma:             firma || '',
 como_nos_conocio: comoNosConocio || '',
+        alergias:          corto(alergias),
       },
       success_url: `${process.env.SITE_URL}/gracias.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url:  `${process.env.SITE_URL}/#inscripcion`,

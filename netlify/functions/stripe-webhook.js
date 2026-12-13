@@ -68,6 +68,7 @@ console.log('Webhook recibido', event.httpMethod);
       tutor2Dni: meta.tutor2_dni || '',
 firma: meta.firma || '',
 comoNosConocio: meta.como_nos_conocio || '',
+      alergias: meta.alergias || '',
       aceptaReglamento: meta.acepta_reglamento || '',
       aceptaRgpd: meta.acepta_rgpd || '',
       aceptaImagen: meta.acepta_imagen || '',
@@ -93,7 +94,7 @@ comoNosConocio: meta.como_nos_conocio || '',
             <div style="font-family:Arial,sans-serif; max-width:560px; margin:0 auto; padding:30px; background:#0e0a16; color:#ffffff; border-radius:16px;">
               <h1 style="background:linear-gradient(90deg,#ff2bd6,#8a2be2,#1e6bff); -webkit-background-clip:text; background-clip:text; color:transparent; font-size:26px;">¡Bienvenido/a a Dicharm Dance!</h1>
               <p>Hola ${cliente.nombre},</p>
-              <p>Tu reserva de plaza para <strong>Septiembre</strong> ha sido confirmada correctamente.</p>
+              <p>Tu reserva de plaza para <strong>enero</strong> ha sido confirmada correctamente.</p>
               <div style="background:rgba(255,255,255,.06); border-radius:12px; padding:18px; margin:20px 0;">
                 <p style="margin:4px 0;"><strong>Clases:</strong> ${cliente.clases}</p>
                 <p style="margin:4px 0;"><strong>Horas semanales:</strong> ${cliente.horasSemanales}h</p>
