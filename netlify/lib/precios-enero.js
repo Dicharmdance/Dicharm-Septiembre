@@ -5,8 +5,8 @@
 // de la misma tabla para mostrar el precio: si cambias algo aquí, cámbialo allí.
 //
 // Precio del primer mes según la fecha de inscripción (hora de Madrid):
-//   Fase 1: hasta el 17/12/2026        → precio de reserva anticipada
-//   Fase 2: 18/12/2026 – 06/01/2027    → precio de Navidad y Reyes
+//   Fase 1: hasta el 20/12/2026        → precio de reserva anticipada
+//   Fase 2: 21/12/2026 – 06/01/2027    → precio de Navidad y Reyes
 //   Fase 3: desde el 07/01/2027        → precio normal
 //
 // Horario 21:30 (grupos nuevos de iniciación: Bachata lunes y Salsa jueves):
@@ -15,7 +15,7 @@
 //
 // Matrícula (40 €): gratis en las inscripciones online durante la campaña.
 
-const FIN_FASE_1 = new Date('2026-12-17T23:59:59+01:00');
+const FIN_FASE_1 = new Date('2026-12-20T23:59:59+01:00');
 const FIN_FASE_2 = new Date('2027-01-06T23:59:59+01:00');
 
 // Precio base por horas semanales y fase [fase1, fase2, fase3]
