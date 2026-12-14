@@ -605,7 +605,7 @@
         <tr style="border-top:1px solid rgba(255,255,255,.1);"><td style="padding:8px; text-align:left;">Desde el 7 ene</td><td>30€</td><td>35€</td><td>60€</td><td>80€</td></tr>
       </tbody>
     </table>
-    <p style="font-size:12px; color:#b9b3c9; margin-top:10px;">Precio del primer mes (enero). Al pagar con tarjeta se suman los gastos de gestión de Stripe (1,5% + 0,25€). Por transferencia, sin recargo. 💡 Combo Bachata x2: miércoles 19:30 + lunes 21:30 al precio de 2 h.</p>
+    <p style="font-size:12px; color:#b9b3c9; margin-top:10px;">Precio del primer mes (enero). Al pagar con tarjeta se suman los gastos de gestión de Stripe (1,5% + 0,25€). 💡 Combo Bachata x2: miércoles 19:30 + lunes 21:30 al precio de 2 h.</p>
   </div>
   <p style="text-align:center; margin-top:28px; font-size:14px; color:#ff2bd6; font-weight:700;">🎓 Matrícula GRATIS (valor 40€) inscribiéndote online · ¿Vienes a una clase de prueba? Paga ese mismo día y la matrícula también es gratis</p>
 </section>
@@ -867,7 +867,7 @@
       <div class="summary-row"><span>Primer mes (Enero)</span><span class="price gradient-text" id="sel-price-base">0€</span></div>
       <div class="summary-row" id="stripe-fee-row" style="display:none;"><span style="font-size:12px; color:var(--gray);">Gastos de gestión Stripe (1,5% + 0,25€)</span><span style="font-size:12px; color:var(--gray);" id="sel-gastos">0€</span></div>
       <div class="summary-row total"><span>Total a pagar hoy (tarjeta)</span><span class="price gradient-text" id="sel-price-total">0€</span></div>
-      <small class="disclaimer">El precio del primer mes depende del día en que te inscribes (ver tabla de precios). Grupos de 21:30 (Bachata lunes y Salsa jueves) con precio especial en enero si es tu única clase. A partir de 3h/semana, cada hora adicional +20€. Matrícula gratis. Los gastos de gestión de Stripe (1,5% + 0,25€) se muestran antes de pagar. Pago por transferencia sin recargo. Solo alumnos nuevos.</small>
+      <small class="disclaimer">El precio del primer mes depende del día en que te inscribes (ver tabla de precios). Grupos de 21:30 (Bachata lunes y Salsa jueves) con precio especial en enero si es tu única clase. A partir de 3h/semana, cada hora adicional +20€. Matrícula gratis. Los gastos de gestión de Stripe (1,5% + 0,25€) se muestran antes de pagar. Solo alumnos nuevos.</small>
     </div>
   </div>
 
@@ -991,7 +991,7 @@
         <div class="form-field full">
           <label>Forma de pago *</label>
           <div class="payment-options">
-            <div class="pay-opt" data-method="Tarjeta (Stripe)" onclick="selectPayment(this)">💳 Tarjeta<span class="fee">Pago seguro con Stripe</span></div>
+            <div class="pay-opt selected" data-method="Tarjeta (Stripe)" onclick="selectPayment(this)">💳 Tarjeta<span class="fee">Pago seguro con Stripe</span></div>
                    </div>
       </div>
 
@@ -1232,13 +1232,9 @@
     el.classList.add('selected');
     document.getElementById('signup-form').dataset.method = el.dataset.method;
 
-    const transferBox = document.getElementById('transfer-box');
-    if(el.dataset.method === 'Transferencia'){
-      transferBox.classList.add('show');
-    } else {
-      transferBox.classList.remove('show');
-    }
   }
+  // Solo hay pago con tarjeta: queda seleccionado de inicio
+  document.getElementById('signup-form').dataset.method = 'Tarjeta (Stripe)';
 
   // ============ ENVÍO DEL FORMULARIO ============
   document.getElementById('signup-form').addEventListener('submit', async function(e){
