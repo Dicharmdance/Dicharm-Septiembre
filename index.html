@@ -605,7 +605,7 @@
         <tr style="border-top:1px solid rgba(255,255,255,.1);"><td style="padding:8px; text-align:left;">Desde el 7 ene</td><td>30€</td><td>35€</td><td>60€</td><td>80€</td></tr>
       </tbody>
     </table>
-    <p style="font-size:12px; color:#b9b3c9; margin-top:10px;">Precio del primer mes (enero). Al pagar con tarjeta se suman los gastos de gestión de Stripe (1,5% + 0,25€). 💡 Combo Bachata x2: miércoles 19:30 + lunes 21:30 al precio de 2 h.</p>
+    <p style="font-size:12px; color:#b9b3c9; margin-top:10px;">Precio del primer mes (enero). Al pagar con tarjeta se suman los gastos de gestión de Stripe (1,5% + 0,25€). 💡 Combo Bachata x2: miércoles 19:30 + lunes 21:30 al precio de 2 h. 🕺 Urban Adults (viernes, 1h30): 32€ / 37€ / 48€ según la fecha; desde febrero, 48€/mes.</p>
   </div>
   <p style="text-align:center; margin-top:28px; font-size:14px; color:#ff2bd6; font-weight:700;">🎓 Matrícula GRATIS (valor 40€) inscribiéndote online · ¿Vienes a una clase de prueba? Paga ese mismo día y la matrícula también es gratis</p>
 </section>
@@ -638,7 +638,7 @@
         <td><span class="cat-tag urban">Urb. Kids</span><br><small>17:30-18:30</small></td>
         <td><span class="cat-tag urban">Predanza</span><br><small>17:30-18:30</small></td>
         <td><span class="cat-tag urban">Urb. Kids</span><br><small>17:30-18:30</small></td>
-        <td rowspan="3" style="text-align:center; vertical-align:middle;"><span class="cat-tag urban">Urban Adults</span><br><small>+17 años</small><br><small>18:30-19:30</small></td>
+        <td rowspan="3" style="text-align:center; vertical-align:middle;"><span class="cat-tag urban">Urban Adults</span><br><small>+17 años</small><br><small>18:30-20:00</small></td>
       </tr>
       <tr>
         <td><span class="cat-tag urban">Urban Youth</span><br><small>18:30-19:30</small></td>
@@ -694,7 +694,7 @@
         <tr><td class="class-name">Urbanos Kids</td><td><span class="cat-tag urban">Danzas Urbanas</span></td><td>6-8 años</td><td>Martes y jueves</td><td>17:30-18:30</td></tr>
         <tr><td class="class-name">Urbanos Junior</td><td><span class="cat-tag urban">Danzas Urbanas</span></td><td>9-11 años</td><td>Martes y jueves</td><td>18:30-19:30</td></tr>
         <tr><td class="class-name">Urban Youth</td><td><span class="cat-tag urban">Danzas Urbanas</span></td><td>12-16 años</td><td>Lunes y miércoles</td><td>18:30-19:30</td></tr>
-        <tr><td class="class-name">Urban Adults</td><td><span class="cat-tag urban">Danzas Urbanas</span></td><td>+17 años</td><td>Viernes</td><td>18:30-19:30</td></tr>
+        <tr><td class="class-name">Urban Adults</td><td><span class="cat-tag urban">Danzas Urbanas</span></td><td>+17 años</td><td>Viernes</td><td>18:30-20:00</td></tr>
         <tr><td class="class-name">Bachata 1 Parejas</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Jueves</td><td>19:30-20:30</td></tr>
         <tr><td class="class-name">Salsa 1 Parejas</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Jueves</td><td>20:30-21:30</td></tr>
         <tr><td class="class-name">Salsa 0 · Iniciación ✨ (desde el 7 ene)</td><td><span class="cat-tag parejas">Latinos Parejas</span></td><td>Adultos</td><td>Jueves</td><td>21:30-22:30</td></tr>
@@ -755,6 +755,52 @@
 
   <div class="selector-wrap">
 
+<!-- LATINOS PAREJAS -->
+    <div class="accordion-group">
+      <div class="accordion-header open" onclick="toggleAccordion(this)">
+        <span>💃 Latinos Parejas (sin necesidad de pareja)</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="accordion-body open">
+        <div class="class-row" data-hours="1" data-name="Bachata Iniciación (Lunes 21:30)" onclick="toggleClass(this)">
+          <div class="info"><input type="checkbox"><div><div class="name">Bachata 0 · Iniciación ✨ NUEVO</div><div class="meta">Lunes 21:30-22:30 · desde el 11 de enero · precio especial en enero</div></div></div>
+          <span class="hours-badge">1h/sem</span>
+        </div>
+        <div class="class-row" data-hours="1" data-name="Salsa Iniciación (Jueves 21:30)" onclick="toggleClass(this)">
+          <div class="info"><input type="checkbox"><div><div class="name">Salsa 0 · Iniciación ✨ NUEVO</div><div class="meta">Jueves 21:30-22:30 · desde el 7 de enero · precio especial en enero</div></div></div>
+          <span class="hours-badge">1h/sem</span>
+        </div>
+        <div class="class-row" data-hours="1" data-name="Bachata Iniciación (Miércoles 19:30)" onclick="toggleClass(this)">
+          <div class="info"><input type="checkbox"><div><div class="name">Bachata 0 · Iniciación ✨ NUEVO</div><div class="meta">Miércoles 19:30-20:30 · desde el 13 de enero</div></div></div>
+          <span class="hours-badge">1h/sem</span>
+        </div>
+        <div class="class-row" data-hours="1" data-name="Bachata 1 Parejas" onclick="toggleClass(this)">
+          <div class="info"><input type="checkbox"><div><div class="name">Bachata 1 Parejas</div><div class="meta">Jueves 19:30-20:30</div></div></div>
+          <span class="hours-badge">1h/sem</span>
+        </div>
+        <div class="class-row" data-hours="1" data-name="Salsa 1 Parejas" onclick="toggleClass(this)">
+          <div class="info"><input type="checkbox"><div><div class="name">Salsa 1 Parejas</div><div class="meta">Jueves 20:30-21:30</div></div></div>
+          <span class="hours-badge">1h/sem</span>
+        </div>
+        <div class="class-row" data-hours="1" data-name="Bachata 2 Parejas (Lunes)" onclick="toggleClass(this)">
+          <div class="info"><input type="checkbox"><div><div class="name">Bachata 2 Parejas</div><div class="meta">Lunes 19:30-20:30</div></div></div>
+          <span class="hours-badge">1h/sem</span>
+        </div>
+        <div class="class-row" data-hours="1" data-name="Salsa 2 Parejas" onclick="toggleClass(this)">
+          <div class="info"><input type="checkbox"><div><div class="name">Salsa 2 Parejas</div><div class="meta">Lunes 20:30-21:30</div></div></div>
+          <span class="hours-badge">1h/sem</span>
+        </div>
+        <div class="class-row" data-hours="1" data-name="Bachata 3 Parejas" onclick="toggleClass(this)">
+          <div class="info"><input type="checkbox"><div><div class="name">Bachata 3 Parejas</div><div class="meta">Miércoles 20:30-21:30</div></div></div>
+          <span class="hours-badge">1h/sem</span>
+        </div>
+        <div class="class-row" data-hours="1" data-name="Salsa 4 Parejas" onclick="toggleClass(this)">
+          <div class="info"><input type="checkbox"><div><div class="name">Salsa 4 Parejas</div><div class="meta">Miércoles 21:30-22:30</div></div></div>
+          <span class="hours-badge">1h/sem</span>
+        </div>
+      </div>
+    </div>
+
     <!-- DANZAS URBANAS -->
     <div class="accordion-group">
       <div class="accordion-header" onclick="toggleAccordion(this)">
@@ -778,55 +824,9 @@
           <div class="info"><input type="checkbox"><div><div class="name">Urban Youth</div><div class="meta">12-16 años · Lunes y miércoles 18:30-19:30</div></div></div>
           <span class="hours-badge">2h/sem</span>
         </div>
-        <div class="class-row" data-hours="1" data-name="Urban Adults (+17 años)" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Urban Adults</div><div class="meta">+17 años · Viernes 18:30-19:30</div></div></div>
-          <span class="hours-badge">1h/sem</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- LATINOS PAREJAS -->
-    <div class="accordion-group">
-      <div class="accordion-header" onclick="toggleAccordion(this)">
-        <span>💃 Latinos Parejas (sin necesidad de pareja)</span>
-        <span class="chevron">▾</span>
-      </div>
-      <div class="accordion-body">
-        <div class="class-row" data-hours="1" data-name="Bachata 1 Parejas" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Bachata 1 Parejas</div><div class="meta">Jueves 19:30-20:30</div></div></div>
-          <span class="hours-badge">1h/sem</span>
-        </div>
-        <div class="class-row" data-hours="1" data-name="Salsa 1 Parejas" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Salsa 1 Parejas</div><div class="meta">Jueves 20:30-21:30</div></div></div>
-          <span class="hours-badge">1h/sem</span>
-        </div>
-        <div class="class-row" data-hours="1" data-name="Bachata 2 Parejas (Lunes)" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Bachata 2 Parejas</div><div class="meta">Lunes 19:30-20:30</div></div></div>
-          <span class="hours-badge">1h/sem</span>
-        </div>
-        <div class="class-row" data-hours="1" data-name="Salsa 2 Parejas" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Salsa 2 Parejas</div><div class="meta">Lunes 20:30-21:30</div></div></div>
-          <span class="hours-badge">1h/sem</span>
-        </div>
-        <div class="class-row" data-hours="1" data-name="Bachata Iniciación (Lunes 21:30)" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Bachata 0 · Iniciación ✨ NUEVO</div><div class="meta">Lunes 21:30-22:30 · desde el 11 de enero · precio especial en enero</div></div></div>
-          <span class="hours-badge">1h/sem</span>
-        </div>
-        <div class="class-row" data-hours="1" data-name="Bachata Iniciación (Miércoles 19:30)" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Bachata 0 · Iniciación ✨ NUEVO</div><div class="meta">Miércoles 19:30-20:30 · desde el 13 de enero</div></div></div>
-          <span class="hours-badge">1h/sem</span>
-        </div>
-        <div class="class-row" data-hours="1" data-name="Salsa Iniciación (Jueves 21:30)" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Salsa 0 · Iniciación ✨ NUEVO</div><div class="meta">Jueves 21:30-22:30 · desde el 7 de enero · precio especial en enero</div></div></div>
-          <span class="hours-badge">1h/sem</span>
-        </div>
-        <div class="class-row" data-hours="1" data-name="Bachata 3 Parejas" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Bachata 3 Parejas</div><div class="meta">Miércoles 20:30-21:30</div></div></div>
-          <span class="hours-badge">1h/sem</span>
-        </div>
-        <div class="class-row" data-hours="1" data-name="Salsa 4 Parejas" onclick="toggleClass(this)">
-          <div class="info"><input type="checkbox"><div><div class="name">Salsa 4 Parejas</div><div class="meta">Miércoles 21:30-22:30</div></div></div>
-          <span class="hours-badge">1h/sem</span>
+        <div class="class-row" data-hours="1.5" data-name="Urban Adults (+17 años)" onclick="toggleClass(this)">
+          <div class="info"><input type="checkbox"><div><div class="name">Urban Adults</div><div class="meta">+17 años · Viernes 18:30-20:00</div></div></div>
+          <span class="hours-badge">1h30/sem</span>
         </div>
       </div>
     </div>
@@ -1186,9 +1186,17 @@
     if(horas <= 0) return 0;
     const f = faseActual();
     if(horas === 1 && nombres && nombres.length === 1 && GRUPOS_2130.includes(nombres[0])) return PRECIO_2130[f];
-    if(horas <= 3) return TABLA[horas][f];
-    return TABLA[3][f] + (horas - 3) * 20;
+    return precioPorHoras(horas, f);
   }
+  // Horas enteras: tabla (más de 3 h: +20€ por hora). Medias horas (p. ej.
+  // Urban Adults, 1h30): la media entre las dos horas enteras, redondeada hacia arriba.
+  function precioPorHoras(horas, f){
+    if(Number.isInteger(horas)) return horas <= 3 ? TABLA[horas][f] : TABLA[3][f] + (horas - 3) * 20;
+    const abajo = Math.floor(horas), arriba = Math.ceil(horas);
+    if(abajo < 1) return precioPorHoras(1, f);
+    return Math.ceil((precioPorHoras(abajo, f) + precioPorHoras(arriba, f)) / 2);
+  }
+  function formatoHoras(h){ return Number.isInteger(h) ? h + 'h' : Math.floor(h) + 'h30'; }
   // Stripe: 1.5% + 0.25€ (el total al cliente debe cubrir los gastos)
   // Formula: total = (base + 0.25) / (1 - 0.015)
   function calcularTotalConStripe(base){
@@ -1201,12 +1209,12 @@
     let totalHours = 0;
     let names = [];
     rows.forEach(r=>{
-      totalHours += parseInt(r.dataset.hours);
+      totalHours += parseFloat(r.dataset.hours);
       names.push(r.dataset.name);
     });
 
     document.getElementById('sel-count').textContent = rows.length;
-    document.getElementById('sel-hours').textContent = totalHours + 'h';
+    document.getElementById('sel-hours').textContent = formatoHoras(totalHours);
     document.getElementById('f-classes').value = names.join(', ');
 
     const precioBase = calcularPrecioBase(totalHours, names);

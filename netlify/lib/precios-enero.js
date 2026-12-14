@@ -54,8 +54,20 @@ function calcularPrecioBase(horasSemanales, clasesSeleccionadas, ahora = new Dat
   if (horas === 1 && clases.length === 1 && GRUPOS_2130.includes(clases[0])) {
     return PRECIO_2130[fase];
   }
-  if (TABLA[horas]) return TABLA[horas][fase];
-  return TABLA[3][fase] + (horas - 3) * HORA_EXTRA;
+  return precioPorHoras(horas, fase);
+}
+
+// Horas enteras: tabla (más de 3 h: +20 € por hora).
+// Medias horas (Urban Adults es de 1h30): la media entre las dos horas
+// enteras, redondeada hacia arriba → 1h30 = 32 / 37 / 48 €.
+function precioPorHoras(horas, fase) {
+  if (Number.isInteger(horas)) {
+    return horas <= 3 ? TABLA[horas][fase] : TABLA[3][fase] + (horas - 3) * HORA_EXTRA;
+  }
+  const abajo = Math.floor(horas);
+  const arriba = Math.ceil(horas);
+  if (abajo < 1) return precioPorHoras(1, fase);
+  return Math.ceil((precioPorHoras(abajo, fase) + precioPorHoras(arriba, fase)) / 2);
 }
 
 // El alumno paga lo justo para que, tras la comisión de Stripe (1,5 % + 0,25 €),
